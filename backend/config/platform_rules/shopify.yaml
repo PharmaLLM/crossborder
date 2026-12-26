@@ -1,0 +1,146 @@
+# Shopify 平台合规规则
+# 2026-06 更新：GDPR/CCPA 强化 + DSA 数字服务法 + Google Consent Mode v2 + IAB TCF v2.3 + Shopify Network Intelligence
+# 参考: Shopify Legal / CraftShift / Consentmo 2026 年合规指南
+
+platform: shopify
+updated_at: "2026-06-01"
+
+# 店铺合规规则（2026 年更新）
+store_compliance:
+  policies_required:
+    - "退款政策"
+    - "隐私政策"
+    - "服务条款"
+    - "配送政策"
+    - "退货政策标记（Google Shopping Graph 必须）"
+  contact_info_required: true
+  secure_checkout: true
+
+  # Shopify Network Intelligence（2025年7月新增）
+  network_intelligence:
+    description: "Shopify Network Intelligence 允许 Shopify 安全使用客户数据生成洞察"
+    effective_date: "2025-07-25"
+    required_apps:
+      - "Shopify Audiences"
+      - "Shop 渠道"
+      - "Shopify Email"
+      - "Shopify Collabs"
+      - "Shopify Search and Discovery"
+    key_rule: "客户数据不会与其他商家共享，但用于生成聚合洞察"
+    opt_out: "可在设置 > 客户隐私中禁用，但将失去上述应用功能"
+
+  # 税务合规（2026 年重大变化）
+  tax_compliance:
+    us_sales_tax: "美国各州销售税法规全面落地，Shopify 需代征所有面向美国消费者的销售税"
+    non_us_entity_penalty: "非美国主体无法申请销售税许可证，综合税负比美国本土企业高 8-12%"
+    payment_freeze_risk: "2026年一季度非美国主体支付账户冻结率同比上升 52%"
+    eu_digital_services_tax: "欧盟/英国数字服务税政策，非美国主体面临多重征税风险"
+
+  # 消费者信任
+  consumer_trust:
+    us_entity_preference: "78% 的美国消费者更倾向于从美国本土企业独立站购买"
+    conversion_lift: "使用美国公司主体的独立站转化率比非美国主体高 25%+"
+
+# 商品合规规则（2026 年更新）
+product_compliance:
+  no_counterfeit: true
+  no_restricted_items: true
+  accurate_descriptions: true
+  image_rules:
+    - "图片必须准确反映产品"
+    - "不得使用其他品牌图片"
+    - "不得使用误导性图片"
+  new_rule_2026:
+    - "复制制造商描述会被 Google 降权（2024年12月垃圾更新）"
+    - "产品页需要原创详细描述 + 购买建议"
+    - "分类页需要 1400+ 字的专题内容才能排名"
+
+# Cookie 与隐私合规（2026 年重大更新）
+cookie_privacy_compliance:
+  # Google Consent Mode v2（2024年3月强制）
+  consent_mode_v2:
+    enforcement_date: "2024-03-06"
+    requirement: "面向 EEA/英国/瑞士用户的广告商必须实现 Consent Mode v2"
+    penalty: "未实现 v2 信号 → 失去再营销受众和欧洲用户个性化广告衡量"
+
+  # IAB TCF v2.3（2026年2月强制）
+  iab_tcf_v23:
+    release_date: "2025-04"
+    mandatory_adoption: "2026-02-28"
+    requirement: "CMP 和供应商必须迁移到 v2.3，否则失去 IAB 认证"
+    shopify_native_banner_limitation: "Shopify 原生 cookie banner 不在 IAB TCF 供应商列表中，不满足 Google EU 用户同意政策"
+
+  # GDPR 合规
+  gdpr:
+    model: "opt-in（明确同意）"
+    requirement: "非必要 cookie（追踪像素/分析脚本/广告标签）在用户点击'接受'前不能加载"
+    no_implied_consent: true  # 隐含或预勾选的同意在欧盟法律下无效
+    reject_button_required: true  # "拒绝"按钮必须与"接受"同样显眼
+    real_fines:
+      - "Criteo: €4000万 (2023年6月)"
+      - "Yahoo: €1000万 (2023年12月)"
+      - "Google + Facebook: €1.5亿 + €6000万 (2022年1月)"
+
+  # CCPA/CPRA 合规
+  ccpa:
+    model: "opt-out（退出权）"
+    requirement: "必须提供清晰的'Do Not Sell or Share My Personal Information'链接"
+    applicable_states: ["California", "Virginia", "Colorado", "Connecticut"]
+
+  # Shopify Customer Privacy API
+  shopify_privacy_api:
+    coverage: "自动管理 Shopify 管理的像素、结账和受众的同意"
+    limitation: "不阻止粘贴到主题中的任意第三方脚本"
+    recommendation: "需要第三方 CMP（如 Pandectes 或 Consentmo）实现完整合规"
+
+  # PCI DSS v4.0（2025年全面生效）
+  pci_dss_v4:
+    new_requirement: "结账页面上的第三方脚本必须维护清单、确认用途、验证完整性"
+    impact: "Google Tag Manager / Hotjar / 在线聊天 / 评论平台脚本需审查"
+    custom_checkout_warning: "自定义结账 App 可能将合规从 SAQ A 升级到 SAQ A-EP，需季度 ASV 扫描"
+
+# 营销合规规则（2026 年更新）
+marketing_compliance:
+  gdpr_compliance: true
+  can_spam_compliance: true
+  unsubscribe_required: true
+  no_misleading_subject_lines: true
+  no_purchased_email_lists: true
+  new_rule_2026:
+    - "欧盟 DSA（数字服务法）已生效，对在线平台和商家提出新义务"
+    - "Shopify 服务条款更新（2025年7月），明确商家与 Shopify 在新法律下的义务"
+
+# 数据合规规则（2026 年更新）
+data_compliance:
+  customer_data_ownership: "商家拥有客户数据"
+  no_selling_customer_data: true
+  gdpr_right_to_deletion: true
+  cookie_consent_required: true
+  new_rule_2026:
+    - "Shopify 数据中心位于美国和加拿大，为欧盟数据传输维护 SCC（标准合同条款）"
+    - "Shopify 提供 DPA（数据处理附录）供商家记录合规义务"
+    - "多语言合规要求：不同市场需展示不同同意模型（GDPR opt-in vs CCPA opt-out）"
+    - "加拿大 PIPEDA 要求明确同意，接近欧洲标准"
+
+# 结构化数据合规（2026 年新增）
+structured_data_compliance:
+  description: "结构化数据不再是可选的，是 Google AI 理解产品的首要语言"
+  required:
+    - "Product schema（价格、库存、评分）"
+    - "Review / AggregateRating schema"
+    - "FAQ schema"
+    - "Organization schema"
+  new_2026:
+    - "Shipping 政策标记（Google Shopping Graph 必须）"
+    - "Return 政策标记（Google Shopping Graph 必须）"
+    - "Loyalty Program markup"
+  benefit: "结构化数据完整 → CTR 提升 20%+"
+
+# Agentic Commerce 合规（2026 年新增）
+agentic_commerce_compliance:
+  llms_txt:
+    description: "llms.txt 让 LLM 理解店铺内容，Shopify 2026 年开始支持"
+    action: "创建 /llms.txt 文件描述店铺核心产品和价值主张"
+  geo_compliance:
+    description: "Generative Engine Optimization，让 AI 搜索引擎引用你的店铺"
+    requirement: "深度内容 + 完整结构化数据 + 多平台品牌存在"

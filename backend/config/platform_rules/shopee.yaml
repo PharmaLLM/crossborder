@@ -1,0 +1,159 @@
+# Shopee 平台合规规则
+# 2026-06 更新：Cassini 3.0 反垃圾 + 关键词堆砌惩罚 + 本地仓合规 + 直播合规 + HAKI 强化
+# 参考: Shopee Seller Centre / Listing Violation Guide 2026
+
+platform: shopee
+updated_at: "2026-06-01"
+
+# Listing 合规规则（2026 年更新 - Cassini 3.0 严格执行）
+listing_compliance:
+  title:
+    max_length: 120
+    no_keyword_stuffing: true  # Cassini 3.0 主动惩罚关键词堆砌
+    no_all_caps: true  # 全大写标题被惩罚
+    no_special_characters: true  # 特殊字符被惩罚
+    no_irrelevant_keywords: true  # 不相关关键词违规
+    forbidden_patterns:
+      - "无关品牌名"
+      - "竞品关键词"
+      - "重复堆砌同一关键词"
+    new_rule_2026: "Cassini 3.0 会主动惩罚关键词堆砌和全大写标题，不再只是建议而是强制"
+
+  images:
+    no_watermarks: true
+    no_collage_on_main: true  # 主图不允许拼图
+    no_misleading_images: true
+    no_other_brand_images: true  # 不得使用其他品牌图片
+    min_resolution: 500
+    new_rule_2026: "首图嵌入短视频成为标配，但主图仍需清晰展示产品"
+
+  description:
+    no_irrelevant_keywords: true
+    no_keyword_spam: true  # 关键词垃圾信息
+    new_rule_2026: "描述应回答买家问题而非堆砌关键词，Cassini 3.0 评估描述质量"
+
+  # 属性合规（2026 年重要更新）
+  attributes_compliance:
+    no_fake_attributes: true  # 不得填写虚假属性值
+    complete_attributes_required: true  # 属性不完整 = 筛选结果中不可见
+    new_rule_2026: "属性填写完整直接影响筛选搜索可见性，不完整 = 筛选结果中不可见"
+
+  # 类目合规
+  category_compliance:
+    correct_category_required: true  # 放错类目被惩罚
+    penalty: "错误类目 → Listing 被删除 + 扣除罚分"
+
+# 垃圾信息违规（2026 年严格执行）
+spam_compliance:
+  types:
+    - type: "关键词垃圾（Keyword Spam）"
+      description: "在标题和描述中使用不相关或过量的关键词"
+      penalty: "Listing 删除 + 1罚分"
+    - type: "价格垃圾（Price Spam）"
+      description: "以远低于/高于市场价的价格上架商品"
+      penalty: "Listing 删除 + 1罚分"
+    - type: "类目垃圾（Category Spam）"
+      description: "将商品放在错误类目"
+      penalty: "Listing 删除 + 1罚分"
+    - type: "属性垃圾（Attribute Spam）"
+      description: "填写不准确的属性信息"
+      penalty: "Listing 删除 + 1罚分"
+    - type: "品牌垃圾（Brand Spam）"
+      description: "在标题和变体中使用不相关或过量的品牌名"
+      penalty: "Listing 删除 + 1罚分"
+    - type: "变体垃圾（Variation Spam）"
+      description: "变体与主产品不同"
+      penalty: "Listing 删除 + 1罚分"
+    - type: "重复 Listing（Duplicate Listing）"
+      description: "重复上架相同商品"
+      penalty: "Listing 删除 + 1罚分"
+  penalty_points_system:
+    listing_limit_penalty:
+      3_points: "Listing 上限降至 500（持续28天）"
+      6_points: "Listing 上限降至 100（持续28天）"
+    reupload_penalty: "重新上传被删除的违规 Listing → 额外 1 罚分"
+    prohibited_category_penalty: "在禁止类目上传 → 额外 1 罚分"
+
+# 知识产权合规（2026 年强化）
+ip_compliance:
+  counterfeit:
+    description: "销售仿冒已有品牌的产品"
+    penalty: "Listing 删除 + 1罚分 + 可能封店"
+  false_advertising:
+    description: "对仿冒产品声称正品"
+    penalty: "Listing 删除 + 1罚分"
+  unauthorized_copied_listings:
+    description: "未经同意使用其他卖家的图片或 Listing 详情"
+    penalty: "Listing 删除 + 1罚分"
+  new_rule_2026:
+    - "Shopee 加强 HAKI（知识产权）执法力度"
+    - "品牌投诉处理速度加快"
+    - "多次侵权可能导致店铺永久关闭"
+
+# 促销合规（2026 年更新）
+promotion_compliance:
+  misleading_discount:
+    description: "在促销前提高价格以夸大折扣"
+    penalty: "Listing 删除 + 罚分"
+    new_rule_2026: "Shopee 对误导性折扣的检测更加严格，价格历史被追踪"
+  flash_sale_rules:
+    - "折扣范围 20-50%"
+    - "库存至少 10 件"
+    - "提前 1-2 天设置"
+  switched_listing:
+    description: "编辑现有 Listing 以销售与原始产品不同的商品"
+    penalty: "Listing 删除 + 罚分"
+
+# 直播合规（2026 年新增）
+live_compliance:
+  prohibited_content:
+    - "色情/性暗示内容"
+    - "暴力/血腥内容"
+    - "政治内容"
+    - "宗教冒犯内容"
+    - "自杀/自残内容"
+    - "仇恨言论和歧视"
+    - "危险活动"
+    - "未成年人保护违规"
+  advertising_rules:
+    - "禁止在直播中推广 Shopee 以外的销售渠道"
+    - "禁止推广禁止/限制商品"
+    - "禁止虚假宣传"
+  new_rule_2026: "直播停留时长占排名权重 21%，但直播内容必须合规，违规直播会被立即终止"
+
+# 物流合规（2026 年重大变化）
+logistics_compliance:
+  fulfillment_deadline:
+    scan_within_hours: 48  # 48小时内完成上网扫描（含周六）
+    late_ship_rate_threshold: 0.05  # 延迟发货率 >5% 触发降权
+  local_warehouse:
+    new_rule_2026: "菲律宾/越南/巴西等站点要求本地仓备货率 ≥ 60%"
+    penalty: "未达标将限流"
+  recommended_carrier: "SLS 官方物流保障履约稳定性"
+
+# 客服合规（2026 年更新）
+customer_service_compliance:
+  response_rate_minimum: 0.90  # 聊聊回复率须 >90%
+  shop_rating_threshold: 4.5  # 低于4.5失去平台活动报名资格
+  negative_review_handling:
+    - "不得直接要求买家修改差评"
+    - "可通过补偿方式协商解决"
+    - "已解决的差评对排名影响远小于未处理的"
+
+# 禁止商品（2026 年更新）
+prohibited_products:
+  categories:
+    - "毒品和管制物质"
+    - "酒精饮料"
+    - "烟草和电子烟"
+    - "野生动物产品"
+    - "武器"
+    - "药品（未经注册）"
+    - "性暗示内容"
+    - "盗窃商品"
+    - "服务类商品（非实物）"
+    - "股票/证券"
+  new_rule_2026:
+    - "婴儿配方奶粉（0-12月）禁止参与促销/折扣/Flash Sale"
+    - "药品和多种维生素限制更严格"
+    - "受保护动植物相关产品禁止销售"

@@ -1,0 +1,13 @@
+{
+  "version": "harness-contract-v1",
+  "type": "deterministic_contract",
+  "minimum_cases": 30,
+  "groups": [
+    {"path": "tests/test_agent_runtime.py", "goal": "完整工具协议、权限、参数、预算、取消和参考文件边界"},
+    {"path": "tests/test_workflow_recovery.py", "goal": "审批后执行原动作、重启恢复、失败恢复、未知写入不重放"},
+    {"path": "tests/test_durable_runs.py", "goal": "请求幂等、身份范围、租约、事件游标与取消"},
+    {"path": "tests/test_replenishment_runs.py", "goal": "缺失数据、库存变化、在途抵扣、采购回读、扫描去重"},
+    {"path": "tests/test_runs_api.py", "goal": "真实 API 路由的任务所有权和审批状态"},
+    {"path": "tests/test_operations_integrity.py", "goal": "既有审批、采购生命周期与业务记录完整性"}
+  ]
+}

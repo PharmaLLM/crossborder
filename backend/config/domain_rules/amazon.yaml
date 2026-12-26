@@ -1,0 +1,195 @@
+# Amazon 平台领域规则
+# 2026-06 更新：A10 算法全面生效 + COSMO 语义层 + Rufus AI 购物助手
+# 参考: SellerSprite/Zonfy/Profasee 2026 年分析报告
+
+platform: amazon
+version: "2026-06"
+
+# Amazon A10 搜索算法关键因子（2026 年最新）
+search_algorithm:
+  name: "A10 + COSMO + Rufus"
+  description: "A10 是核心排名引擎，COSMO 是语义理解层，Rufus 是对话式 AI 购物助手（3亿+用户）"
+  key_factors:
+    - factor: "conversion_rate"
+      weight: 0.25
+      description: "转化率（Unit Session Percentage），A10 最重要的排名因子"
+    - factor: "sales_velocity"
+      weight: 0.18
+      description: "销售速度，近期销量仍重要但权重下降"
+    - factor: "ctr"
+      weight: 0.12
+      description: "点击率，从搜索结果页到详情页的点击比例"
+    - factor: "relevance"
+      weight: 0.10
+      description: "关键词相关性，但 COSMO 语义理解已超越关键词匹配"
+    - factor: "return_rate"
+      weight: 0.10
+      description: "退货率（2025年新增重要因子），低退货率 = 高排名"
+    - factor: "external_traffic"
+      weight: 0.08
+      description: "站外流量（社交/邮件/博客），通过 Brand Referral Bonus 获得排名加成"
+    - factor: "fulfillment"
+      weight: 0.07
+      description: "配送方式，FBA > FBM，库存稳定性成为新因子"
+    - factor: "review_profile"
+      weight: 0.06
+      description: "评论质量（review velocity > 总量），近期评论速度比历史总量更重要"
+    - factor: "seller_authority"
+      weight: 0.04
+      description: "卖家权威度（账户健康、履约历史、订单缺陷率）"
+
+  # COSMO 语义层（2025-2026 新增）
+  cosmo_layer:
+    description: "COSMO (Contextual Search Model and Optimization) 是 Amazon 的语义理解层"
+    impact:
+      - "不再有单一通用排名，同一产品对不同买家排名不同"
+      - "关键词堆砌被惩罚，清晰表达用例/受众/场景被奖励"
+      - "COSMO 根据买家历史、浏览行为、地理位置个性化结果"
+    optimization:
+      - "标题首句明确表达产品类别和使用场景"
+      - "包含主要和次要用例（礼品、季节性、专业/休闲）"
+      - "结构化属性让 Amazon NLP 可提取清晰产品特征"
+
+  # Rufus AI 购物助手（2025-2026 新增）
+  rufus_assistant:
+    description: "Rufus 是 Amazon 的对话式 AI 购物助手，嵌入搜索结果中"
+    adoption: "42% 的英国 Prime 周活用户使用 Rufus（2026年数据）"
+    how_it_reads_listings:
+      - "不仅看标题和五点，还读 A+ Content、评论和 Q&A"
+      - "从完整 Listing 中提取直接回答买家问题的句子"
+      - "生成综合答案时引用最相关的 Listing 片段"
+    optimization:
+      - "五点描述用完整陈述句（如 'This yoga mat features a 6mm non-slip surface, making it ideal for beginners'）"
+      - "预判问题格式：'Is this compatible with...?', 'How long does it take to...?'"
+      - "主动填充 Q&A 区 10-15 个常见问题"
+      - "A+ Content 保持文字丰富，不要只有图片"
+
+# Listing 优化规则（2026 年更新）
+listing_rules:
+  title:
+    max_length: 200
+    optimal_length: 150-200
+    structure: "品牌名 + 核心关键词 + 特性 + 适用场景"
+    capitalization: "首字母大写"
+    forbidden: ["促销词", "emoji", "主观评价词如best", "价格信息", "关键词堆砌（COSMO会惩罚）"]
+    keyword_placement: "前80字符包含最重要关键词（移动端截断）"
+    new_rule_2026: "COSMO 要求标题首句清晰表达产品类别和使用场景，而非堆砌关键词"
+
+  bullet_points:
+    count: 5
+    max_length_per: 500
+    optimal_length: 200-300
+    structure: "【核心卖点】+ 具体描述 + 数据支撑"
+    first_point: "最核心的差异化卖点"
+    new_rule_2026: "使用完整陈述句而非关键词罗列，Rufus 会提取这些句子回答买家问题"
+
+  description:
+    max_length: 2000
+    format: "HTML标签可用（<br>, <p>, <b>, <ul>, <li>）"
+    keyword_density: "自然融入，2-3%关键词密度已过时，语义覆盖更重要"
+    new_rule_2026: "A+ Content 必须文字丰富，Rufus 会读取 A+ Content 回答买家问题"
+
+  backend_keywords:
+    max_total_chars: 250
+    tips:
+      - "不需要重复标题中已有的关键词"
+      - "包含同义词和变体拼写"
+      - "使用单数和复数形式"
+      - "不要用逗号分隔，空格即可"
+      - "不要包含竞品品牌名（2026年更严格）"
+    new_rule_2026: "超过 250 字节整个字段会被忽略，务必精确控制"
+
+  images:
+    main_image:
+      requirement: "纯白背景 (RGB 255,255,255)"
+      min_resolution: "1000x1000"
+      recommended: "2000x2000（支持缩放）"
+      product_coverage: "85%以上画幅"
+    additional_images:
+      count: "6-8张"
+      types: ["场景图", "尺寸对比图", "细节图", "功能展示图", "包装图"]
+    video:
+      requirement: "强烈建议添加产品视频"
+      benefit: "Rufus 和 COSMO 对视频内容的理解能力提升"
+
+  a_plus_content:
+    new_rule_2026: "A+ Content 现在直接影响搜索排名（COSMO 读取 A+ 文本）"
+    best_practices:
+      - "每个模块包含描述性文字，不要纯图片"
+      - "使用对比表格突出差异化"
+      - "品牌故事模块增加 E-E-A-T 信号"
+
+# 定价策略基准（2026 年更新）
+pricing_benchmarks:
+  average_conversion_rate: 0.10-0.18  # A10 下转化率基准提升
+  buy_box_win_rate_by_pricing:
+    same_price: 0.75
+    slightly_lower: 0.90
+    slightly_higher: 0.30
+  competitive_price_threshold: "低于购物车价格的2%可获得最佳Buy Box胜率"
+  price_change_rules:
+    max_increase_per_day: "不超过20%"
+    frequency: "每周不超过2次"
+    timing: "避开Q4旺季调价"
+  new_rule_2026:
+    - "频繁调价会被算法惩罚（A10 监控价格一致性）"
+    - "价格与广告转化率不一致会被降权"
+    - "库存断货后排名恢复时间延长至2-4周"
+
+# 广告优化规则（2026 年更新）
+advertising_rules:
+  sponsored_products:
+    default_bid: "0.75-1.50 USD"
+    acos_target: "15-25%"
+    roas_target: "4-7"
+    new_rule_2026: "PPC 不再直接提升自然排名（A10 降权 PPC 信号），但广告转化数据仍间接影响排名"
+    keyword_match_types:
+      - type: "exact"
+        use_case: "高转化关键词，精确控制"
+      - type: "phrase"
+        use_case: "中等转化关键词，适度扩展"
+      - type: "broad"
+        use_case: "关键词探索，发现新词"
+    negative_keywords: "每周审查搜索词报告，添加不相关词为否定词"
+
+  sponsored_brands:
+    min_budget: "10 USD/day"
+    recommended_budget: "30-50 USD/day"
+    headline_max_length: 50
+    video_ads: "SBV（品牌视频广告）转化率比静态 SB 高 40%，2026 年重点推荐"
+
+  dsp:
+    new_rule_2026: "从 ACOS 优化转向 TACoS（Total ACOS），DSP + SP + SB 协同优化"
+    recommended_vehicles: "头部卖家平均使用 4.8 种广告类型（SP/SB/SBV/SD/DSP）"
+
+  # 外部流量（2026 年新增重要因子）
+  external_traffic:
+    importance: "站外流量通过 Brand Referral Bonus 获得 10% 佣金返还 + 排名加成"
+    channels: ["TikTok Shop", "Meta Ads", "YouTube", "Google Shopping", "博客/邮件"]
+    cosmo_signal: "COSMO 将流量多样性作为排名信号，外部来源越多元越好"
+
+# 评论管理规则（2026 年更新）
+review_rules:
+  response_time: "24小时内回复差评"
+  negative_review_threshold: 3
+  vip_reviewer_threshold: "Top Reviewer 或 Vine Voice"
+  prohibited_actions:
+    - "提供补偿换取好评"
+    - "要求买家修改差评"
+    - "引导买家联系客服而非留差评"
+  new_rule_2026:
+    - "review velocity（近期评论速度）比历史总量更重要"
+    - "30天内获得 50 条评论的产品可能排名高于 2 年积累 500 条的"
+    - "退货率与评论质量强关联，高退货率产品被降权"
+
+# FBA 库存规则（2026 年更新）
+inventory_rules:
+  restock_lead_time_days: 30-60
+  safety_stock_days: 14
+  long_term_storage_threshold: 181
+  stranded_inventory_check: "每周检查"
+  iul_threshold: 4
+  new_rule_2026:
+    - "库存稳定性成为独立排名因子（Inventory Stability）"
+    - "频繁断货的 Listing 排名恢复需 2-4 周，远长于 A9 时代的 3-7 天"
+    - "断货期间广告支出浪费，TACoS 急剧上升"

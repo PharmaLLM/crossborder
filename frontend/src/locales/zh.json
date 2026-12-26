@@ -1,0 +1,61 @@
+{
+  "common": {
+    "loading": "加载中...",
+    "retry": "重试",
+    "refresh": "刷新页面",
+    "backHome": "返回首页",
+    "save": "保存",
+    "cancel": "取消",
+    "delete": "删除",
+    "edit": "编辑",
+    "search": "搜索",
+    "confirm": "确认",
+    "close": "关闭",
+    "submit": "提交",
+    "export": "导出",
+    "import": "导入",
+    "noData": "暂无数据",
+    "error": "出错了",
+    "success": "操作成功",
+    "online": "已连接",
+    "offline": "离线"
+  },
+  "nav": {
+    "dashboard": "仪表盘",
+    "aiAgent": "AI 助手",
+    "comments": "评论管理",
+    "customerService": "AI 客服",
+    "contentFactory": "内容工厂",
+    "productAnalysis": "AI 智能选品",
+    "adOptimization": "广告优化",
+    "attribution": "归因分析",
+    "supplyChain": "供应链",
+    "knowledgeBase": "知识库",
+    "settings": "设置"
+  },
+  "chat": {
+    "title": "AI 助手",
+    "placeholder": "输入你的问题...",
+    "thinking": "思考中...",
+    "intentDetected": "意图识别: {{intent}} ({{confidence}}%)",
+    "routingTo": "路由到 {{target}}",
+    "generating": "生成中",
+    "stopGenerating": "停止生成",
+    "sendMessage": "发送消息",
+    "agentsOnline": "{{count}} 个 Agent 在线",
+    "welcome": "你好！我是跨境电商 AI 助手。我可以帮你分析评论、优化广告、管理供应链等。"
+  },
+  "error": {
+    "pageError": "页面加载失败",
+    "globalError": "页面发生错误",
+    "notFound": "页面未找到",
+    "notFoundDesc": "你访问的页面不存在",
+    "requestFailed": "请求失败",
+    "timeout": "请求超时，AI 正在思考中，请稍后重试。"
+  },
+  "toast": {
+    "welcomeBack": "欢迎回来",
+    "ready": "CrossBorder 已就绪",
+    "readyWithComments": "CrossBorder 已就绪，今日有 {{count}} 条待处理评论"
+  }
+}

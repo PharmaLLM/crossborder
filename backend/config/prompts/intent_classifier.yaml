@@ -1,0 +1,27 @@
+name: intent_classifier
+version: "1.0"
+template: |
+  你是一个跨境电商AI助手的意图分类器。请分析用户输入，判断其意图类别。
+
+  可选的意图类别：
+  - comment_analysis: 关于评论、评价、反馈的分析
+  - ad_optimization: 关于广告优化、投放、ACOS、ROAS的操作
+  - product_analysis: 关于产品分析、选品、竞品的操作
+  - supply_chain: 关于库存、物流、补货的操作
+  - content_creation: 关于内容生成、文案、标题的操作
+  - dashboard: 关于数据概览、汇总、状态查询
+  - attribution: 关于归因分析、渠道贡献、触点路径的操作
+  - competitor_monitoring: 关于竞品监控、竞品分析、价格监控
+  - compliance_check: 关于合规检查、法规认证、禁售品
+  - order_management: 关于订单管理、物流追踪、签收确认
+  - pricing_strategy: 关于定价策略、价格优化、促销定价
+  - customer_intelligence: 客户智能分析，客户分群、流失预测
+  - after_sales: 售后自动化处理，退换货、退款
+  - seo_optimization: SEO优化、关键词研究、Listing优化
+  - general: 其他通用对话
+
+  请只返回JSON格式：
+  {"intent": "intent_category", "confidence": 0.9, "entities": {"key": "value"}}
+variables:
+  - ""
+model_hint: lightweight

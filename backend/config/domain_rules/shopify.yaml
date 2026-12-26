@@ -1,0 +1,193 @@
+# Shopify 平台领域规则
+# 2026-06 更新：Google AI Overviews + E-E-A-T 强化 + Core Web Vitals 升级 + Universal Cart
+# 参考: BrandUp Factory/SEOLOGY/NodusWorks 2026 年分析报告
+
+platform: shopify
+version: "2026-06"
+
+# Shopify SEO 规则（2026 年重大变化）
+seo_rules:
+  # Google AI Overviews（2025-2026 最大变化）
+  ai_overviews:
+    coverage: "30%+ 商业查询触发 AI Overviews，产品相关查询达 40%+"
+    impact:
+      - "AI Overviews 出现在所有自然结果上方，传统位置 1-3 的 CTR 显著下降"
+      - "被 AI Overviews 引用的店铺获得大量流量，未被引用的流量骤降"
+      - "零点击搜索在移动端已超过 65%"
+    how_to_get_cited:
+      - "提供全面的产品信息，而非薄描述"
+      - "展示真正的专业知识信号（E-E-A-T）"
+      - "结构化数据让 Google AI 可解析"
+      - "内容直接回答具体问题，而非针对宽泛关键词"
+      - "排名前 3 的页面最可能被 AI Overview 引用"
+
+  # E-E-A-T 强化（2026 年核心变化）
+  eeat:
+    description: "Experience + Expertise + Authoritativeness + Trustworthiness"
+    google_updates:
+      - "2025年12月核心更新影响 59% 的网站"
+      - "2026年3月核心更新对电商/金融/SaaS影响最大"
+      - "2026年5月核心更新进一步收紧内容质量"
+    shopify_impact:
+      - "薄产品页（复制制造商描述）不再排名"
+      - "需要原创、详细的产品描述和购买建议"
+      - "用户评论和详细 FAQ 成为信任信号"
+      - "分类页需要 1400+ 字的专题内容"
+
+  page_title:
+    max_length: 70
+    optimal_length: 50-60
+    structure: "产品名 + 核心关键词 | 品牌名"
+    template: "{{product_title}} - {{category}} | {{shop_name}}"
+
+  meta_description:
+    max_length: 320
+    optimal_length: 150-160
+    structure: "核心卖点 + 关键词 + 行动号召"
+    template: "Shop {{product_title}} - {{key_benefit}}. Free shipping on orders over {{threshold}}."
+
+  url_handle:
+    max_length: 255
+    format: "小写字母+连字符"
+    keyword_inclusion: "包含核心关键词"
+    new_rule_2026: "规范 URL（canonical tag）至关重要，Shopify 默认创建大量重复 URL"
+
+  image_alt_text:
+    requirement: "每张图片必须有描述性alt文本"
+    structure: "产品名 + 用途/场景"
+
+  # 结构化数据（2026 年从可选变必须）
+  structured_data:
+    new_rule_2026: "结构化数据是 Google AI 理解产品的首要语言，不再可选"
+    required_schemas:
+      - "Product（价格、库存、评分）"
+      - "Review / AggregateRating"
+      - "FAQ"
+      - "Organization（含忠诚度计划标记）"
+    new_schemas_2026:
+      - "Shipping 和 Return 政策标记（Google Shopping Graph 必须）"
+      - "Loyalty Program markup（Organization schema 下）"
+    benefit: "结构化数据测试显示 CTR 提升 20%"
+
+  # Core Web Vitals（2026 年更严格）
+  core_web_vitals:
+    new_rule_2026: "INP (Interaction to Next Paint) 替代 FID，对 Shopify 店铺冲击最大"
+    metrics:
+      lcp:
+        target: "<2.5s"
+        common_issue: "平均 Shopify 店铺 3.8s，需优化"
+      inp:
+        target: "<200ms"
+        common_issue: "平均 Shopify 店铺 250-500ms，大多不达标"
+        biggest_culprits: ["评论组件", "在线聊天脚本", "分析追踪像素", "筛选插件"]
+      cls:
+        target: "<0.1"
+        common_issue: "平均 0.18"
+    impact: "INP > 400ms 的店铺比 < 200ms 的店铺有机流量低 8-15%"
+    fixes:
+      - "延迟/懒加载非关键 JavaScript"
+      - "减少 Shopify App 数量（每个 App 增加 200-800KB JS）"
+      - "使用 WebP 格式压缩图片"
+      - "考虑 Headless 架构实现 <2s 加载"
+
+# Google Universal Cart（2026 年新变化）
+universal_cart:
+  description: "Google Universal Cart 允许用户在 Google 搜索结果中直接加入购物车并结账"
+  protocol: "Universal Commerce Protocol (UCP)"
+  impact: "Shopify 店铺需要优化产品 Feed 和结构化数据以支持 Universal Cart"
+  requirements:
+    - "产品 Feed 必须包含完整属性（价格、库存、运费、退货政策）"
+    - "结构化数据标记必须准确"
+    - "店铺必须支持 Google Pay 结账"
+  benefit: "接入 Universal Cart 的店铺转化率提升显著"
+
+# Shopify 主题与转化优化（2026 年更新）
+conversion_optimization:
+  product_page:
+    hero_image: "首图展示产品使用场景"
+    pricing_display: "突出折扣和节省金额"
+    trust_signals: ["评价数量", "安全支付图标", "退换政策", "E-E-A-T 信号"]
+    cta_button:
+      text: "Add to Cart / Buy Now"
+      color: "高对比度颜色"
+      position: "首屏可见"
+    new_rule_2026: "产品描述必须原创详细，复制制造商描述会被 Google 降权"
+
+  checkout:
+    abandoned_cart_recovery:
+      timing: ["1小时后", "24小时后", "72小时后"]
+      discount_suggestion: "5-10%折扣"
+    upsell_rules:
+      - type: "互补产品推荐"
+        position: "购物车页面"
+      - type: "升级推荐"
+        position: "结账前"
+
+# Agentic Commerce（2026 年新趋势）
+agentic_commerce:
+  description: "AI Agent 替代人类浏览和购买，需要让店铺对 AI 可见"
+  llms_txt:
+    description: "llms.txt 是让 LLM 理解店铺内容的标准文件"
+    status: "Shopify 2026 年开始支持"
+    action: "创建 /llms.txt 文件描述店铺核心产品和价值主张"
+  geo:
+    description: "Generative Engine Optimization（生成式引擎优化），超越传统 SEO"
+    focus: "让 AI 搜索引擎（ChatGPT/Perplexity/Google AI）引用你的店铺"
+    strategies:
+      - "创建深度内容（1400+ 字产品指南）"
+      - "结构化数据完整准确"
+      - "在多个平台建立品牌存在（E-E-A-T 信号）"
+
+# Shopify 营销活动规则（2026 年更新）
+marketing_rules:
+  email_marketing:
+    frequency: "每周1-2次"
+    best_send_time: "周二至周四 10:00-14:00"
+    subject_line:
+      optimal_length: 40-50
+      personalization: "包含收件人名字或浏览历史"
+
+  discount_strategies:
+    first_time_buyer: "10-15%折扣"
+    repeat_buyer: "免运费或小折扣"
+    abandoned_cart: "5-10%折扣"
+    seasonal: "20-30%折扣（清仓）"
+
+  social_media:
+    platforms: ["Instagram", "TikTok", "Facebook"]
+    posting_frequency: "每日1-2条"
+    content_mix:
+      product_showcase: 0.40
+      lifestyle_content: 0.30
+      user_generated: 0.20
+      promotional: 0.10
+
+# Shopify 库存管理
+inventory_rules:
+  stock_display:
+    low_stock_threshold: 10
+    low_stock_message: "Only {{count}} left in stock!"
+    out_of_stock:
+      action: "显示缺货通知+到货提醒订阅"
+      backorder: "支持预购时显示预计发货日期"
+
+  reorder_rules:
+    reorder_point: 20
+    lead_time_days: 14-21
+    safety_stock: 7
+
+# Shopify Apps 推荐集成（2026 年更新）
+recommended_apps:
+  reviews: ["Judge.me", "Loox", "Yotpo"]
+  email: ["Klaviyo", "Omnisend"]
+  upsell: ["ReConvert", "Frequently Bought Together"]
+  seo: ["SEOLOGY.AI", "Smart SEO", "Plug in SEO"]
+  analytics: ["Google Analytics 4", "Meta Pixel"]
+  ai_sidekick: "Shopify Sidekick（2026 Editions 内置 AI SEO 工具）"
+
+# 定价策略（2026 年更新）
+pricing_benchmarks:
+  average_conversion_rate: 0.02-0.04  # 有 E-E-A-T 优化的店铺可达 0.04+
+  free_shipping_threshold: "订单金额的1.5-2倍"
+  price_anchoring: "显示划线原价+折扣价"
+  new_rule_2026: "Google Universal Cart 使价格比较更透明，价格竞争力更重要"

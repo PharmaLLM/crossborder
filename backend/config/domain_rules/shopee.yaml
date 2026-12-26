@@ -1,0 +1,209 @@
+# Shopee 平台领域规则
+# 2026-06 更新：Cassini 3.0 算法 + 7日动销率权重 + 直播/短视频权重提升 + 本地仓门槛
+# 参考: SellerBoostAI/SellerAIHub 2026 年分析报告
+
+platform: shopee
+version: "2026-06"
+
+# Shopee 搜索算法关键因子（2026 年最新 - Cassini 3.0）
+search_algorithm:
+  name: "Cassini 3.0"
+  description: "2025年底升级，转化信号占 67% 权重，关键词相关性仅占 21%"
+  weight_distribution:
+    conversion_signals: 0.67  # CTR + 加购率 + 购买率 + 评论速度 + 退货率
+    listing_relevance: 0.21   # 关键词 + 类目 + 属性
+    shop_health: 0.12         # 店铺评分 + 履约 + 客服
+
+  key_factors:
+    - factor: "7_day_sales_rate"
+      weight: 0.32
+      description: "7日动销率（2026年最重要因子），取代历史总销量"
+    - factor: "live_stream_engagement"
+      weight: 0.21
+      description: "直播停留时长，Shopee Live 权重持续提升"
+    - factor: "ctr"
+      weight: 0.12
+      description: "点击率，主图和标题的影响"
+    - factor: "conversion_rate"
+      weight: 0.10
+      description: "加购率和购买率"
+    - factor: "review_velocity"
+      weight: 0.08
+      description: "近期评论速度比历史总量更重要（30天内 > 2年积累）"
+    - factor: "shop_rating"
+      weight: 0.06
+      description: "店铺评分，低于4.5失去活动报名资格"
+    - factor: "response_rate"
+      weight: 0.05
+      description: "客服响应率，需 >90%"
+    - factor: "campaign_participation"
+      weight: 0.04
+      description: "参与平台活动的权重加成"
+    - factor: "return_rate"
+      weight: 0.02
+      description: "退货率（2026年新增因子）"
+
+  new_rule_2026:
+    - "关键词堆砌已死，Cassini 3.0 惩罚关键词堆砌和全大写标题"
+    - "转化信号主导排名，能卖出去的 Listing 排名高于关键词优化但无转化的"
+    - "广告转化数据直接反馈到自然排名算法"
+
+# Listing 优化规则（2026 年更新）
+listing_rules:
+  title:
+    max_length: 120
+    optimal_length: 80-100
+    structure: "核心词 + 属性 + 使用场景 + 长尾词"
+    tips:
+      - "前40字符最重要（移动端截断）"
+      - "包含热门搜索词"
+      - "可包含促销词如[Ready Stock]、[Free Shipping]"
+    new_rule_2026:
+      - "不要全大写或使用特殊字符，Cassini 3.0 会惩罚"
+      - "用买家搜索词而非内部 SKU 编号"
+      - "示例: Women's Running Shoes Lightweight Anti-Slip Breathable | Size 35-42"
+
+  images:
+    main_image:
+      requirement: "白底或场景图均可，但白底 CTR 最高"
+      min_resolution: "500x500"
+      recommended: "2000x2000（支持缩放）"
+      product_coverage: "80%以上画幅"
+    additional_images:
+      count: "5-7张结构化呈现"
+      types: ["场景图", "尺寸图", "细节图", "对比图", "包装图"]
+    video:
+      requirement: "强烈建议添加 15-30 秒产品视频"
+      benefit: "有视频的 Listing 转化率提升 30-40%"
+      new_rule_2026: "首图嵌入短视频成为 2026 年标配"
+    lifestyle_shots: "3-5 张生活场景图，让买家想象使用场景"
+
+  description:
+    format: "支持简单HTML和emoji"
+    structure: "产品亮点 → 详细规格 → 使用说明 → 售后保障"
+    tips:
+      - "使用emoji增加可读性"
+      - "包含FAQ减少客服咨询"
+      - "标注发货时效"
+    new_rule_2026:
+      - "前200字包含核心关键词"
+      - "用短段落和间距适配移动端（70%+ 买家用手机购物）"
+      - "描述回答买家问题而非堆砌关键词"
+
+  variations:
+    max_variations: 2
+    max_options_per_variation: 50
+    tips:
+      - "使用清晰的变体图片"
+      - "价格差异不超过50%"
+    new_rule_2026: "属性填写完整直接影响筛选搜索可见性，不完整 = 筛选结果中不可见"
+
+  category_and_attributes:
+    new_rule_2026: "选择正确类目 + 填写所有属性是 2026 年最容易被忽视的排名杠杆"
+    importance: "属性不完整的 Listing 在筛选搜索中完全不可见"
+    action: "填写品牌、材质、型号、尺寸、颜色、保修期等所有适用属性"
+
+# Shopee 活动与促销规则（2026 年更新）
+campaign_rules:
+  flash_sale:
+    discount_range: "20-50%"
+    inventory_requirement: "至少10件"
+    timing: "12:00, 15:00, 18:00, 21:00 (当地时间)"
+    tips: "提前1-2天设置，确保库存充足"
+
+  daily_discover:
+    requirement: "折扣至少10%"
+    cpc_bidding: "建议0.05-0.20 SGD/点击"
+    optimization: "关注点击率和转化率，及时调整出价"
+
+  shopee_coins:
+    cashback_rate: "1-5%"
+    tips: "使用Shopee Coins回扣可提升搜索排名"
+
+  # 新店免佣政策（2026 年新增）
+  new_seller_benefit:
+    commission_free_months: 3
+    order_limit: 500
+    description: "新店前3个月免佣（上限500单），是关键起步窗口期"
+
+# 直播与短视频（2026 年权重大幅提升）
+live_and_video:
+  shopee_live:
+    importance: "2026年 Shopee Live 权重进一步提升，直播停留时长占排名权重 21%"
+    frequency: "新手每周2-3场，单场30-60分钟"
+    content: "产品演示 + 真人试用 + 实时互动抽奖"
+    tactics:
+      - "点赞满1000抽免单"
+      - "评论区扣1享专属优惠"
+      - "直播间专属折扣码"
+
+  short_video:
+    frequency: "日更1-2条产品相关短视频"
+    content_types: ["开箱", "测评", "使用教程"]
+    distribution: "Feed + 商品详情页 + 社媒同步"
+    benefit: "短视频矩阵带动自然流量增长"
+
+# 客服规则（2026 年更新）
+customer_service_rules:
+  response_time: "12小时内首次响应"
+  response_rate_target: 0.90  # 2026年要求 >90%
+  chat_bestseller_badge:
+    requirement: "响应率>95% 且 平均响应时间<5分钟"
+  auto_reply:
+    enabled: true
+    template: "感谢您的咨询！我们会尽快回复您。工作时间：9:00-21:00"
+  negative_review_handling:
+    new_rule_2026: "第一时间私聊补偿，已解决的差评对排名影响远小于未处理的"
+    template: "抱歉带来不便，为您补发/退款$X，能否协助修改为5星好评？"
+  shop_rating_threshold: 4.5  # 低于4.5失去平台活动报名资格
+
+# 物流规则（2026 年重大变化）
+logistics_rules:
+  shipping_options:
+    - name: "Standard Delivery"
+      days: "3-7"
+      free_threshold: "建议设置免运费"
+    - name: "Express Delivery"
+      days: "1-3"
+      surcharge: "2-5 SGD"
+  preparation_time:
+    default: 2
+    max: 7
+    tips: "更短的备货时间可提升搜索排名"
+  # 本地仓门槛（2026 年新增）
+  local_warehouse:
+    new_rule_2026: "菲律宾、越南、巴西等站点要求本地仓备货率 ≥ 60%"
+    penalty: "未达标将限流，跨境直发优势减弱"
+    action: "重点站点提前布局海外仓"
+  fulfillment_deadline:
+    scan_within_hours: 48  # 48小时内完成上网扫描（含周六）
+    late_ship_rate_threshold: 0.05  # 延迟发货率 >5% 触发降权
+    recommended_logistics: "SLS官方物流保障履约稳定性"
+
+# 广告策略（2026 年更新）
+advertising_rules:
+  new_listing_launch:
+    description: "新 Listing 启动策略：用广告购买早期转化数据"
+    phases:
+      - phase: "测款期"
+        action: "启用自动广告"
+        daily_budget: "$15-30"
+        bid: "$0.3-0.5"
+      - phase: "成长期"
+        action: "筛选高点击词转手动精准广告"
+        bid: "$0.6-1.0"
+      - phase: "爆款期"
+        action: "开启关联广告，抢占竞品流量入口"
+    roi_threshold: "ROI < 1:2.5 须立即暂停并复盘"
+
+# 定价策略（2026 年更新）
+pricing_benchmarks:
+  average_conversion_rate: 0.03-0.06  # Cassini 3.0 下转化率基准提升
+  price_anchoring: "显示原价+折扣价"
+  free_shipping: "强烈建议设置免运费，可提升40%转化率"
+  bundle_deal: "买2件5%off，买3件10%off"
+  pricing_formula: "售价 = (产品成本 + SLS运费) ÷ (1 - 佣金率 - 交易手续费 - 目标利润率)"
+  margin_targets:
+    traffic_product: "10-15%（引流款）"
+    profit_product: "30-40%（利润款）"
+    promotion_reserve: "20%（大促让利预留）"

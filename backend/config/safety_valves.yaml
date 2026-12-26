@@ -1,0 +1,56 @@
+# 电商安全阀配置
+# 三层安全机制：预算上限、库存锁单阈值等硬性安全阀，自动阻止高风险操作
+
+# 广告预算安全阀
+ad_budget:
+  daily_max_spend: 500.0          # 每日最大广告支出 (USD)
+  campaign_max_budget: 200.0      # 单个广告活动最大预算 (USD)
+  budget_increase_max_pct: 0.20   # 单次预算调整最大增幅 (20%)
+  budget_change_cooldown_hours: 24 # 预算调整冷却期 (小时)
+  auto_pause_roas_threshold: 0.8  # ROAS 低于此值自动暂停广告
+  auto_pause_acos_threshold: 0.50 # ACOS 高于此值自动暂停广告
+
+# 库存安全阀
+inventory:
+  min_stock_threshold: 5          # 最低库存警戒线
+  stock_lock_threshold: 10        # 库存锁单阈值（低于此值不允许批量操作）
+  max_reorder_quantity: 1000      # 单次补货最大数量
+  reorder_cooldown_hours: 48      # 补货冷却期 (小时)
+  prevent_oversell: true          # 防止超卖
+
+# 价格安全阀
+pricing:
+  max_price_change_pct: 0.30      # 单次价格调整最大幅度 (30%)
+  min_price: 0.99                 # 最低价格 (USD)
+  max_price: 9999.99              # 最高价格 (USD)
+  price_change_cooldown_hours: 12 # 价格调整冷却期 (小时)
+  prevent_below_cost: true        # 防止低于成本价销售
+  price_match_tolerance: 0.02     # 价格匹配容差 (2%)
+
+# 内容发布安全阀
+content:
+  max_daily_posts: 10             # 每日最大发布数量
+  post_cooldown_minutes: 30       # 发布冷却期 (分钟)
+  require_approval_for_listing: true   # Listing 修改需要审批
+  require_approval_for_reply: false    # 评论回复不需要审批
+  max_reply_length: 500          # 回复最大长度
+  forbidden_keywords:             # 禁止出现的关键词
+    - "guaranteed"
+    - "100%"
+    - "best ever"
+    - "miracle"
+
+# 操作频率限制
+rate_limits:
+  api_calls_per_minute: 60        # 每分钟最大 API 调用次数
+  listing_updates_per_hour: 20    # 每小时最大 Listing 更新次数
+  price_updates_per_hour: 10      # 每小时最大价格更新次数
+  order_operations_per_hour: 50   # 每小时最大订单操作次数
+
+# 平台合规安全阀
+compliance:
+  check_before_listing_update: true    # Listing 更新前检查平台规则
+  check_before_price_change: true      # 价格变更前检查平台规则
+  check_before_content_publish: true   # 内容发布前检查平台规则
+  auto_reject_policy_violations: true  # 自动拒绝违反平台规则的操作
+  log_all_rejected_operations: true    # 记录所有被拒绝的操作

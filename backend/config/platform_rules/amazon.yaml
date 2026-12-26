@@ -1,0 +1,148 @@
+# Amazon 平台合规规则
+# 2026-06 更新：关键词堆砌 AI 执法 + Emoji 政策 + 盗窃商品政策 + 欧盟 DSA/EUDR/Data Act
+# 参考: Amazon Seller Central / Keywords.am 2026 年合规指南
+
+platform: amazon
+updated_at: "2026-06-01"
+
+# Listing 合规规则（2026 年重大更新）
+listing_compliance:
+  title:
+    max_length: 200
+    # 2025年1月21日政策更新：同一单词重复不得超过2次
+    max_word_repetition: 2  # 包括复数形式和词形变体
+    forbidden_patterns:
+      - "FREE SHIPPING"
+      - "100% GUARANTEE"
+      - "BEST PRICE"
+      - "CLICK HERE"
+      - "SALE"
+      - "DISCOUNT"
+      - "BEST SELLER"
+      - "#1 CHOICE"
+    capitalization: "首字母大写，不全大写"
+    no_promotional: true
+    no_decorative_symbols: true  # ★ 等装饰性符号被禁止（2025年1月更新）
+    new_rule_2025_01: "同一单词重复超过2次触发自动标记，14天内未修改则 Amazon 自动改写标题"
+    enforcement: "AI 驱动执法，24/7 自动扫描标题/五点/描述/后台关键词，检测到堆砌模式自动下架"
+
+  images:
+    main_image_must_be_white_bg: true
+    no_watermarks: true
+    no_text_overlay: true
+    no_collage: true
+    no_emoji_overlay: true  # Emoji 在主图上被视为 graphic overlay，被禁止
+    min_resolution: 1000
+    new_rule_2026: "主图禁止任何文字、logo、边框、色块、水印或其他图形覆盖"
+
+  bullet_points:
+    no_promotional_language: true
+    no_pricing_info: true
+    no_shipping_info: true
+    no_comparison_to_competitors: true
+    no_emoji: true  # 2026年明确：五点描述中 Emoji 被明确禁止（☺☹✅❌ 均被列举为禁止）
+    new_rule_2026:
+      - "五点描述中 Emoji 被明确禁止，违规五点可能被删除或自动更新"
+      - "关键词罗列式五点被标记为低质量，需使用自然语言陈述句"
+      - "AI 执法系统扫描五点描述的堆砌模式"
+
+  description:
+    no_external_links: true
+    no_email_or_phone: true
+    no_incentivized_reviews: true
+    emoji_gray_zone: "主规则禁止 '每个词开头使用 emoji'，单个内联 emoji 处于灰色地带，建议避免"
+
+  a_plus_content:
+    emoji_allowed_with_caveats: true  # A+ Content 不在禁止列表中，但主规则仍适用
+    no_emoji_as_prefix: true  # 禁止在每个词/句开头使用 emoji
+    new_rule_2026: "A+ Content 中对比表格使用 ✓/✗ 是惯例，可接受"
+
+  backend_keywords:
+    max_bytes: 249  # 超过 1 字节整个字段被忽略（2026年严格执行）
+    no_duplication_of_visible_keywords: true  # 重复标题/五点中已有关键词浪费字节且有风险
+    no_competitor_brand_names: true  # 2026年更严格执法
+    new_rule_2026: "后台搜索词超过 249 字节 → 整个字段不被索引（全有或全无）"
+
+# 关键词堆砌合规（2026 年新增专项）
+keyword_stuffing_compliance:
+  definition: "标题中同一单词重复超过2次、超出字符限制、后台重复可见关键词、插入不相关或竞品品牌词"
+  enforcement:
+    - "AI 自动扫描标题/五点/描述/后台关键词"
+    - "检测到堆砌模式 → Listing 自动下架（suppression）"
+    - "品牌卖家收到修改通知，14天窗口期，超期 Amazon 自动改写"
+    - "恢复时间：15分钟到72小时不等"
+  safe_target: "80% 关键词覆盖率 + 自然语言变体，比 100% 覆盖更安全"
+  tfsd_framework:  # 关键词放置优先级框架
+    title: "最高优先级关键词（每个词只出现1次）"
+    features: "五点描述中的次优先级关键词"
+    search_terms: "后台搜索词（不重复可见字段的关键词）"
+    description: "描述中的补充关键词"
+
+# 价格合规规则（2026 年更新）
+pricing_compliance:
+  no_price_matching_guarantees: true
+  no_minimum_purchase_requirements: true
+  map_pricing: "遵守制造商最低广告价格政策"
+  currency: "必须以当地货币标价"
+  new_rule_2026:
+    - "A10 算法监控价格一致性，频繁调价会被惩罚"
+    - "价格与广告转化率不一致会被降权"
+    - "欧盟站服装佣金从15%降至12%（2025年12月起）"
+
+# 评论合规规则（2026 年更新）
+review_compliance:
+  no_incentivized_reviews: true
+  no_review_manipulation: true
+  no_friend_family_reviews: true
+  no_review_swapping: true
+  response_rules:
+    - "不得在回复中提供补偿"
+    - "不得要求买家修改差评"
+    - "不得引导买家联系客服绕过差评系统"
+  new_rule_2026:
+    - "review velocity（近期评论速度）被纳入排名因子，但禁止人为操控评论速度"
+    - "退货率与评论质量关联，高退货率产品被降权"
+
+# 广告合规规则（2026 年更新）
+advertising_compliance:
+  no_misleading_claims: true
+  no_unsubstantiated_claims: true
+  trademark_rules: "不得在广告中使用竞争对手商标"
+  landing_page_rules: "广告落地页必须与广告内容一致"
+  new_rule_2026:
+    - "PPC 不再直接提升自然排名（A10 降权 PPC 信号）"
+    - "从 ACOS 优化转向 TACoS 优化"
+    - "SBV（品牌视频广告）转化率比静态 SB 高 40%，推荐使用"
+
+# 盗窃商品政策（2025年6月新增）
+stolen_goods_policy:
+  effective_date: "2025-06-30"
+  description: "Amazon 新增独立盗窃商品政策，强化禁止销售盗窃商品的长期禁令"
+  compliance: "根据新政府法规，Amazon 加强了对盗窃商品销售的打击"
+
+# 数据使用合规（2026 年更新）
+data_compliance:
+  no_web_scraping: true  # 2025年底 Amazon 已禁止 ChatGPT 等通用 AI 工具爬取数据
+  api_only_access: true
+  data_retention_limit_days: 30
+  no_cross_seller_data_sharing: true
+  pii_handling: "严格遵循 GDPR/CCPA"
+  new_rule_2026:
+    - "欧盟 Data Act（数据法案）已生效，影响数据访问和共享"
+    - "欧盟 EUDR（零毁林法规）已生效，涉及木材/橡胶/棕榈油等产品"
+    - "加拿大/巴西站强制 KYC 资质审核"
+
+# 商品限制（2026 年更新）
+product_restrictions:
+  new_bans_2026:
+    - category: "便携电源/充电宝"
+      effective: "2026-03-10"
+      regions: ["美国", "加拿大"]
+    - category: "学步车"
+      effective: "2026-02-16"
+      regions: ["美国", "加拿大"]
+      standard: "ASTM F977-18"
+    - category: "锂电池商品"
+      requirement: "需符合新安全标准"
+  certification_requirements:
+    japan: ["PSC", "PSE", "PSIG", "PSLG"]  # 日本站认证要求升级

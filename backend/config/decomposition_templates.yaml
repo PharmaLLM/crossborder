@@ -1,0 +1,97 @@
+templates:
+  full_operation_diagnosis:
+    description: "全面运营诊断"
+    trigger_keywords: ["全面诊断", "运营报告", "整体分析", "全面分析", "运营状况"]
+    tasks:
+      - id: "t1"
+        description: "分析最新评论数据和情感趋势"
+        agent: "customer_service"
+        depends_on: []
+      - id: "t2"
+        description: "检查广告活动表现和ROAS"
+        agent: "marketing"
+        depends_on: []
+      - id: "t3"
+        description: "检查库存状态和断货风险"
+        agent: "supply_chain"
+        depends_on: []
+      - id: "t4"
+        description: "分析产品表现和竞品动态"
+        agent: "analytics"
+        depends_on: []
+
+  negative_review_handling:
+    description: "差评全面处理"
+    trigger_keywords: ["差评处理", "负面评论", "差评回复", "差评分析"]
+    tasks:
+      - id: "t1"
+        description: "分析差评情感和关键问题"
+        agent: "customer_service"
+        depends_on: []
+      - id: "t2"
+        description: "检查相关产品趋势和库存"
+        agent: "analytics"
+        depends_on: ["t1"]
+      - id: "t3"
+        description: "生成差评回复建议"
+        agent: "customer_service"
+        depends_on: ["t1"]
+
+  ad_campaign_optimization:
+    description: "广告活动全面优化"
+    trigger_keywords: ["广告优化", "全面优化广告", "广告诊断", "广告投放优化"]
+    tasks:
+      - id: "t1"
+        description: "扫描所有广告活动表现数据"
+        agent: "marketing"
+        depends_on: []
+      - id: "t2"
+        description: "分析竞品广告策略和定价"
+        agent: "marketing"
+        depends_on: []
+      - id: "t3"
+        description: "基于数据生成优化建议和预算调整方案"
+        agent: "marketing"
+        depends_on: ["t1", "t2"]
+
+  product_launch:
+    description: "新品上架全流程"
+    trigger_keywords: ["新品上架", "上架流程", "新品发布", "产品上线"]
+    tasks:
+      - id: "t1"
+        description: "竞品分析和市场趋势调研"
+        agent: "analytics"
+        depends_on: []
+      - id: "t2"
+        description: "合规检查和法规认证确认"
+        agent: "supply_chain"
+        depends_on: []
+      - id: "t3"
+        description: "生成产品文案和Listing内容"
+        agent: "content"
+        depends_on: ["t1"]
+      - id: "t4"
+        description: "SEO关键词优化建议"
+        agent: "content"
+        depends_on: ["t3"]
+      - id: "t5"
+        description: "定价策略和利润计算"
+        agent: "marketing"
+        depends_on: ["t1"]
+
+  supply_chain_optimization:
+    description: "供应链优化"
+    trigger_keywords: ["供应链优化", "库存优化", "补货策略", "物流优化"]
+    tasks:
+      - id: "t1"
+        description: "检查全量库存状态和断货风险"
+        agent: "supply_chain"
+        depends_on: []
+      - id: "t2"
+        description: "分析产品销售趋势预测需求"
+        agent: "analytics"
+        depends_on: []
+      - id: "t3"
+        description: "生成补货计划和物流建议"
+        agent: "supply_chain"
+        depends_on: ["t1", "t2"]

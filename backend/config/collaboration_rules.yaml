@@ -1,0 +1,28 @@
+rules:
+  - name: 差评联动分析
+    trigger: comment_negative
+    condition: "data.get('severity') in ['high', 'urgent']"
+    action: product_analysis.analyze_trend
+    description: 高严重度差评触发产品趋势分析
+    enabled: true
+
+  - name: 差评联动库存检查
+    trigger: comment_negative
+    condition: "'质量问题' in data.get('reason', '')"
+    action: supply_chain.check_inventory
+    description: 质量问题差评触发库存检查
+    enabled: true
+
+  - name: 广告下降通知
+    trigger: ad_performance_drop
+    condition: "data.get('acos', 0) > 40"
+    action: dashboard.alert
+    description: ACOS>40 的广告触发 Dashboard 告警
+    enabled: true
+
+  - name: 低库存预警
+    trigger: stock_low
+    condition: "data.get('days_remaining', 999) < 7"
+    action: supply_chain.create_reorder
+    description: 库存不足7天自动创建补货单
+    enabled: true

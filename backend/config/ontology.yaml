@@ -1,0 +1,421 @@
+# Cross-Border E-Commerce Ontology
+# 基于 Palantir Ontology FDE 方法论:将业务世界抽象为 Object Types + Link Types + Action Types
+# 本文件是系统的"业务世界地图",所有 Agent 通过 OntologyService 统一理解和遍历业务实体关系。
+#
+# 用途:
+#   1. Agent 通过 graph query 工具按实体类型/ID 检索关联实体(避免 SQL 跨表 JOIN 心智负担)
+#   2. 前端可视化实体关系图,辅助销售决策
+#   3. 自动校验业务数据一致性(如订单引用了不存在的产品)
+#   4. 与 entity_relations 表配合,既支持声明式关系也支持运行时发现的关系
+
+version: "1.0"
+generated_at: "2026-07"
+
+# ============================================================
+# Object Types — 业务实体类型(对应数据库表)
+# ============================================================
+object_types:
+
+  product:
+    display_name: "产品"
+    table: products
+    primary_key: product_id
+    description: "在售商品 SKU,跨境卖家业务的核心实体"
+    properties:
+      product_id: {type: string, description: "产品唯一标识"}
+      name: {type: string, description: "产品名称"}
+      platform: {type: string, description: "销售平台(amazon/shopee/tiktok 等)"}
+      price: {type: float, description: "售价"}
+      cost: {type: float, description: "成本"}
+      category: {type: string, description: "品类"}
+      rating: {type: float, description: "评分"}
+      reviews_count: {type: int, description: "评论数"}
+      profit_margin: {type: float, description: "利润率"}
+
+  order:
+    display_name: "订单"
+    table: orders
+    primary_key: order_id
+    description: "客户下单记录,包含商品、金额、物流等信息"
+    properties:
+      order_id: {type: string, description: "订单号"}
+      customer_id: {type: string, description: "客户标识"}
+      product_id: {type: string, description: "购买的产品"}
+      platform: {type: string, description: "下单平台"}
+      quantity: {type: int, description: "数量"}
+      total_amount: {type: float, description: "订单总额"}
+      currency: {type: string, description: "币种"}
+      status: {type: string, description: "订单状态(pending/shipped/delivered/cancelled)"}
+      shipping_address: {type: string, description: "收货地址"}
+      tracking_number: {type: string, description: "物流单号"}
+
+  customer:
+    display_name: "客户"
+    table: customer_sessions
+    primary_key: session_id
+    description: "客户会话/账户,可能跨多次订单和评论"
+    properties:
+      session_id: {type: string, description: "会话/客户唯一标识"}
+      customer_name: {type: string, description: "客户姓名"}
+      customer_email: {type: string, description: "客户邮箱"}
+      platform: {type: string, description: "接触平台"}
+      status: {type: string, description: "会话状态"}
+
+  ad_campaign:
+    display_name: "广告活动"
+    table: ad_campaigns
+    primary_key: campaign_id
+    description: "投放的广告活动,关联到具体产品和关键词"
+    properties:
+      campaign_id: {type: string, description: "广告活动 ID"}
+      name: {type: string, description: "广告活动名称"}
+      platform: {type: string, description: "投放平台"}
+      budget: {type: float, description: "预算"}
+      status: {type: string, description: "状态(active/paused/ended)"}
+      start_date: {type: string, description: "开始日期"}
+      end_date: {type: string, description: "结束日期"}
+
+  inventory:
+    display_name: "库存"
+    table: inventory
+    primary_key: product_id
+    description: "产品库存状态,与产品 1:1 对应"
+    properties:
+      product_id: {type: string, description: "对应的产品 ID"}
+      product_name: {type: string, description: "产品名称"}
+      quantity: {type: int, description: "当前库存量"}
+      reorder_point: {type: int, description: "补货阈值"}
+      warehouse: {type: string, description: "仓库位置"}
+      status: {type: string, description: "库存状态(ok/low/out)"}
+
+  supplier:
+    display_name: "供应商"
+    table: suppliers
+    primary_key: supplier_id
+    description: "产品供货方,管理采购周期和成本"
+    properties:
+      supplier_id: {type: string, description: "供应商 ID"}
+      name: {type: string, description: "供应商名称"}
+      contact: {type: string, description: "联系人"}
+      email: {type: string, description: "联系邮箱"}
+      rating: {type: float, description: "供应商评级"}
+      lead_time_days: {type: int, description: "供货周期(天)"}
+
+  purchase_order:
+    display_name: "采购订单"
+    table: purchase_orders
+    primary_key: order_id
+    description: "向供应商发起的采购订单"
+    properties:
+      order_id: {type: string, description: "采购订单号"}
+      product_id: {type: string, description: "采购的产品"}
+      product_name: {type: string, description: "产品名称"}
+      quantity: {type: int, description: "采购数量"}
+      supplier: {type: string, description: "供应商"}
+      unit_cost: {type: float, description: "单价"}
+      total_cost: {type: float, description: "总成本"}
+      status: {type: string, description: "状态(pending/shipped/received)"}
+      expected_delivery: {type: string, description: "预计到货日期"}
+
+  review:
+    display_name: "评论"
+    table: customer_messages
+    primary_key: id
+    description: "客户对产品或服务的评论/留言"
+    properties:
+      id: {type: int, description: "评论 ID"}
+      session_id: {type: string, description: "客户会话"}
+      role: {type: string, description: "消息角色"}
+      content: {type: string, description: "评论内容"}
+      language: {type: string, description: "语言"}
+      ai_suggested_reply: {type: string, description: "AI 建议回复"}
+
+  ticket:
+    display_name: "工单"
+    table: customer_tickets
+    primary_key: ticket_id
+    description: "客户问题工单,如售后、投诉、咨询"
+    properties:
+      ticket_id: {type: string, description: "工单 ID"}
+      session_id: {type: string, description: "关联会话"}
+      subject: {type: string, description: "主题"}
+      priority: {type: string, description: "优先级(low/normal/high/urgent)"}
+      status: {type: string, description: "状态(open/in_progress/resolved/closed)"}
+      assigned_to: {type: string, description: "处理人(ai/human_xxx)"}
+
+  keyword:
+    display_name: "关键词"
+    table: trend_data
+    primary_key: keyword
+    description: "搜索关键词/趋势词,关联产品和广告"
+    properties:
+      keyword: {type: string, description: "关键词"}
+      platform: {type: string, description: "平台"}
+      search_volume: {type: int, description: "搜索量"}
+      trend_direction: {type: string, description: "趋势(up/down/stable)"}
+
+  competitor:
+    display_name: "竞品"
+    table: competitor_analysis
+    primary_key: id
+    description: "竞品分析记录,关联到本店产品"
+    properties:
+      id: {type: int, description: "记录 ID"}
+      product_id: {type: string, description: "本店对应产品"}
+      competitor_name: {type: string, description: "竞品名称/卖家"}
+      competitor_price: {type: float, description: "竞品价格"}
+      competitor_rating: {type: float, description: "竞品评分"}
+      competitor_reviews: {type: int, description: "竞品评论数"}
+
+  content:
+    display_name: "内容"
+    table: content_scripts
+    primary_key: id
+    description: "营销内容/视频脚本/产品文案"
+    properties:
+      id: {type: int, description: "内容 ID"}
+      topic_id: {type: int, description: "主题 ID"}
+      title: {type: string, description: "标题"}
+      content: {type: string, description: "正文"}
+      platform: {type: string, description: "发布平台"}
+      format: {type: string, description: "格式(video/article/social_post)"}
+      status: {type: string, description: "状态(draft/published)"}
+
+  touchpoint:
+    display_name: "触点"
+    table: touchpoints
+    primary_key: id
+    description: "客户接触点(广告点击、邮件、社交媒体等),用于归因分析"
+    properties:
+      id: {type: string, description: "触点 ID"}
+      user_id: {type: string, description: "客户标识"}
+      touchpoint_type: {type: string, description: "类型(ad/email/social/organic)"}
+      channel: {type: string, description: "渠道"}
+      campaign_id: {type: string, description: "关联广告活动"}
+      cost: {type: float, description: "触点成本"}
+
+  conversion:
+    display_name: "转化事件"
+    table: conversion_events
+    primary_key: id
+    description: "客户转化事件(下单、注册、订阅等)"
+    properties:
+      id: {type: string, description: "转化 ID"}
+      user_id: {type: string, description: "客户标识"}
+      conversion_type: {type: string, description: "类型(purchase/signup/subscribe)"}
+      value: {type: float, description: "转化价值"}
+      product_id: {type: string, description: "关联产品"}
+
+  # v2.1.0 新增:Agentic Landing Page(给 AI Agent 看的商品信息页)
+  landing_page:
+    display_name: "智能体商品页"
+    table: agentic_landing_pages
+    primary_key: landing_id
+    description: "给 AI Agent 看的商品信息页(JSON-LD + 自然语言打标),用于 AEO"
+    properties:
+      landing_id: {type: string, description: "Landing Page 唯一 ID"}
+      product_id: {type: string, description: "关联的产品 ID"}
+      structured_jsonld: {type: string, description: "JSON-LD 结构化数据"}
+      natural_language_tags: {type: string, description: "自然语言打标(JSON 数组)"}
+      image_descriptions: {type: string, description: "图片描述列表(JSON 数组)"}
+      target_audience: {type: string, description: "目标受众描述"}
+      primary_selling_points: {type: string, description: "核心卖点(JSON 数组)"}
+      version: {type: int, description: "版本号"}
+      generated_at: {type: float, description: "生成时间戳"}
+
+# ============================================================
+# Link Types — 实体间关系(对应数据库中的外键或本系统动态发现的关系)
+# ============================================================
+# kind 字段说明:
+#   foreign_key  — 数据库表已存在的字段,通过 SQL JOIN 查询
+#   dynamic      — 运行时通过 entity_relations 表存储,需要业务逻辑发现并写入
+#   derived      — 派生关系,通过多表 JOIN 计算得出
+link_types:
+
+  - name: product_has_inventory
+    display_name: "产品-库存"
+    source: product
+    target: inventory
+    cardinality: one_to_one
+    kind: foreign_key
+    join: "product.product_id = inventory.product_id"
+    description: "每个产品对应一条库存记录"
+
+  - name: product_supplied_by
+    display_name: "产品-供应商"
+    source: product
+    target: supplier
+    cardinality: many_to_one
+    kind: dynamic
+    description: "产品由哪个供应商供货(运行时通过采购记录推断)"
+
+  - name: product_has_review
+    display_name: "产品-评论"
+    source: product
+    target: review
+    cardinality: one_to_many
+    kind: derived
+    join: "via order.customer_id = review.session_id AND order.product_id = product.product_id"
+    description: "产品收到的所有评论(通过订单关联客户会话)"
+
+  - name: product_competes_with
+    display_name: "产品-竞品"
+    source: product
+    target: competitor
+    cardinality: one_to_one
+    kind: foreign_key
+    join: "product.product_id = competitor_analysis.product_id"
+    description: "产品的竞品分析记录"
+
+  - name: product_targeted_by_ad
+    display_name: "产品-广告"
+    source: product
+    target: ad_campaign
+    cardinality: one_to_many
+    kind: dynamic
+    description: "广告活动投放的产品(运行时通过 ad_groups 关联,或人工标记)"
+
+  - name: product_has_keyword
+    display_name: "产品-关键词"
+    source: product
+    target: keyword
+    cardinality: many_to_many
+    kind: dynamic
+    description: "产品投放/优化的关键词集合"
+
+  - name: product_has_content
+    display_name: "产品-内容"
+    source: product
+    target: content
+    cardinality: one_to_many
+    kind: dynamic
+    description: "为产品生成的营销内容"
+
+  - name: order_contains_product
+    display_name: "订单-产品"
+    source: order
+    target: product
+    cardinality: many_to_one
+    kind: foreign_key
+    join: "orders.product_id = products.product_id"
+    description: "订单包含的产品"
+
+  - name: order_placed_by_customer
+    display_name: "订单-客户"
+    source: order
+    target: customer
+    cardinality: many_to_one
+    kind: foreign_key
+    join: "orders.customer_id = customer_sessions.customer_email OR orders.customer_id = customer_sessions.session_id"
+    description: "订单的下单客户"
+
+  - name: customer_writes_review
+    display_name: "客户-评论"
+    source: customer
+    target: review
+    cardinality: one_to_many
+    kind: foreign_key
+    join: "customer_sessions.session_id = customer_messages.session_id"
+    description: "客户发表的评论/留言"
+
+  - name: customer_opens_ticket
+    display_name: "客户-工单"
+    source: customer
+    target: ticket
+    cardinality: one_to_many
+    kind: foreign_key
+    join: "customer_sessions.session_id = customer_tickets.session_id"
+    description: "客户提交的工单"
+
+  - name: customer_touched_by
+    display_name: "客户-触点"
+    source: customer
+    target: touchpoint
+    cardinality: one_to_many
+    kind: foreign_key
+    join: "customer_sessions.session_id = touchpoints.user_id"
+    description: "客户经历的所有营销触点"
+
+  - name: touchpoint_leads_to_conversion
+    display_name: "触点-转化"
+    source: touchpoint
+    target: conversion
+    cardinality: many_to_many
+    kind: dynamic
+    description: "触点最终促成的转化(归因关系)"
+
+  - name: supplier_supplies_purchase_order
+    display_name: "供应商-采购单"
+    source: supplier
+    target: purchase_order
+    cardinality: one_to_many
+    kind: foreign_key
+    join: "suppliers.supplier_id = purchase_orders.supplier OR suppliers.name = purchase_orders.supplier"
+    description: "供应商收到的采购订单"
+
+  - name: purchase_order_for_product
+    display_name: "采购单-产品"
+    source: purchase_order
+    target: product
+    cardinality: many_to_one
+    kind: foreign_key
+    join: "purchase_orders.product_id = products.product_id"
+    description: "采购单针对的产品"
+
+  - name: ad_campaign_has_touchpoint
+    display_name: "广告-触点"
+    source: ad_campaign
+    target: touchpoint
+    cardinality: one_to_many
+    kind: foreign_key
+    join: "ad_campaigns.campaign_id = touchpoints.campaign_id"
+    description: "广告活动产生的所有触点"
+
+  # v2.1.0 新增:产品与 Agentic Landing Page 的关系
+  - name: product_has_landing_page
+    display_name: "产品-智能体商品页"
+    source: product
+    target: landing_page
+    cardinality: one_to_many
+    kind: foreign_key
+    join: "product.product_id = agentic_landing_pages.product_id"
+    description: "产品的 Agentic Landing Page(可多版本)"
+
+# ============================================================
+# Action Types — 业务动作(预留:未来 Agent 可调用以修改本体状态)
+# ============================================================
+action_types:
+
+  - name: restock_product
+    display_name: "产品补货"
+    description: "向供应商发起采购订单补充库存"
+    inputs:
+      product_id: {type: string, required: true}
+      quantity: {type: int, required: true}
+      supplier_id: {type: string, required: false}
+    effects:
+      - "create purchase_order"
+      - "update inventory.reorder_point if needed"
+    requires_approval: true
+
+  - name: adjust_ad_budget
+    display_name: "调整广告预算"
+    description: "调高或调低广告活动预算"
+    inputs:
+      campaign_id: {type: string, required: true}
+      new_budget: {type: float, required: true}
+      reason: {type: string, required: true}
+    effects:
+      - "update ad_campaigns.budget"
+      - "log to optimization_logs"
+    requires_approval: true
+
+  - name: reply_to_review
+    display_name: "回复评论"
+    description: "对客户评论发起回复"
+    inputs:
+      message_id: {type: int, required: true}
+      reply_content: {type: string, required: true}
+    effects:
+      - "update customer_messages.ai_suggested_reply"
+    requires_approval: false
